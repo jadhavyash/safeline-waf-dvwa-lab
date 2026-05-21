@@ -1,0 +1,38 @@
+{
+  "summary": {
+    "total_requests": 247,
+    "blocked": 247,
+    "sql_injection": 18,
+    "xss": 12,
+    "other": 217
+  },
+  "sample_events": [
+    {
+      "timestamp": "2025-11-14T10:23:45Z",
+      "source_ip": "192.168.1.50",
+      "attack_type": "SQL Injection",
+      "payload": "' OR '1'='1",
+      "action": "BLOCKED",
+      "status_code": 403,
+      "rule_id": "SQL-001"
+    },
+    {
+      "timestamp": "2025-11-14T10:24:12Z",
+      "source_ip": "192.168.1.50",
+      "attack_type": "SQL Injection (UNION)",
+      "payload": "' UNION SELECT username,password FROM users--",
+      "action": "BLOCKED",
+      "status_code": 403,
+      "rule_id": "SQL-002"
+    },
+    {
+      "timestamp": "2025-11-14T10:25:03Z",
+      "source_ip": "192.168.1.50",
+      "attack_type": "XSS",
+      "payload": "<script>alert(1)</script>",
+      "action": "BLOCKED",
+      "status_code": 403,
+      "rule_id": "XSS-001"
+    }
+  ]
+}
